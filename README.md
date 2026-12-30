@@ -25,3 +25,12 @@ npm run preview
 站点预设域名：https://kongmeng111.github.io 。未确认成功的部署不应视为已上线。
 
 依赖：集成版升级 Astro 7.5.4 / React 集成 7.1.11，锁定已验证的依赖版本并修补构建期 SVG/CSS 处理依赖；避免把不受信任的图片/CSS用作构建输入。
+
+## v0.4 · 3D 数字工作室
+
+首页以可旋转浏览的 3D 房间为入口。点击现有展品可阅读项目详情，普通作品列表仍保留；未填写的陈列位置不是未公开的项目或经历。房间仅是设计场景，不是个人真实住处的复刻。
+
+- 项目内容：`src/data/projects.json`，只加入已核实、允许公开的信息和本地公开素材。
+- 房间展品布局：`src/components/SpatialHero.astro` 及其场景源文件。
+- 展品详情：`src/components/RoomInventory.astro`，与房间按项目 ID 对应。
+- 无 WebGL、无 JavaScript 或使用减少动效的访问者仍可查看项目资料。

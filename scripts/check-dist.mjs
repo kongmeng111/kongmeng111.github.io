@@ -12,3 +12,12 @@ for(const name of ['home','linear','kepler','gallery','architecture']) {
 if(!existsSync('dist/favicon.svg')) throw new Error('Missing favicon');
 if(!html.includes('lang="zh-CN"') || !html.includes('id="experience"')) throw new Error('Missing page sections');
 console.log('Static output: '+projects.length+' project links, '+projects.length+' thumbnails and 5 gallery images verified.');
+if (!html.includes('id="studio"') || !html.includes('id="room-inventory"') || !html.includes('id="room-future"')) {
+  throw new Error('Interactive studio or static reserve area missing.');
+}
+for (const p of projects) {
+  if(!html.includes('id="project-'+p.id+'"') || !html.includes('data-ri-panel="'+p.id+'"')) {
+    throw new Error('Missing studio detail or accessible static project anchor: '+p.id);
+  }
+}
+console.log('Studio: all '+projects.length+' exhibits have public detail panels and static anchors.');

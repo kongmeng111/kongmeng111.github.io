@@ -1,0 +1,226 @@
+---
+/**
+ * Accessible exhibit dossier for the interactive room.
+ * Each project is rendered directly from the existing published projects data.
+ * SpatialHero emits a bubbling, cancelable `room:select` CustomEvent with
+ * detail: { id, source?: HTMLElement }; its link fallback remains native.
+ */
+const { projects = [] } = Astro.props;
+const published = projects.filter((p) => p.published);
+const exhibits = [...published, { id: 'future', title: '预留展区' }];
+const pad = (number) => String(number).padStart(2, '0');
+---
+<aside id="room-future" class="ri-reserve" aria-label="预留展区">
+  <span class="ri-reserve-mark" aria-hidden="true">＋</span>
+  <div><b>预留展区</b><span>等有新的真实作品或经历，再在这里陈列。</span></div>
+  <span class="ri-reserve-code" aria-hidden="true">SPACE AVAILABLE</span>
+</aside>
+
+<dialog id="room-inventory" class="ri-dialog" aria-labelledby="ri-title" aria-describedby="ri-caption">
+  <div class="ri-inner">
+    <header class="ri-header">
+      <div class="ri-meta">
+        <span class="ri-eyebrow"><span aria-hidden="true"></span> KONGMENG / ROOM ARCHIVE</span>
+        <p id="ri-caption">展品详情 · 资料来自公开项目</p>
+      </div>
+      <button type="button" class="ri-close" aria-label="关闭展品详情" data-ri-close autofocus><span aria-hidden="true">✕</span><span>返回房间</span></button>
+    </header>
+    <div class="ri-content" data-ri-content>
+      <h2 id="ri-title" aria-live="polite"></h2>
+      {published.map((p, i) => (
+        <article data-ri-panel={p.id} data-ri-title={p.title} class="ri-panel" hidden>
+          <div class="ri-visual">
+            {p.media ? (
+              <figure>
+                <img src={p.media} alt={p.mediaAlt || p.title} loading="lazy" decoding="async"/>
+                <figcaption><span aria-hidden="true" class="ri-dot"></span>{p.mediaKind === 'screenshot' ? '真实应用截图' : '原创技术示意图 · 非实测画面'}</figcaption>
+              </figure>
+            ) : <div class="ri-no-media" aria-hidden="true">0{ i + 1 }</div>}
+            <div class="ri-visual-index" aria-hidden="true">OBJECT / { pad(i + 1) }</div>
+          </div>
+          <div class="ri-information">
+            <div class="ri-badges"><span class="ri-kind">{p.category}</span><span class="ri-status">{p.status}</span></div>
+            <p class="ri-summary">{p.summary}</p>
+            <h3>技术栈 <span>TECH STACK</span></h3>
+            <ul class="ri-stack" aria-label="技术栈">{p.stack.map((s) => <li>{s}</li>)}</ul>
+            <div class="ri-actions">
+              {p.repo && <a class="ri-primary" href={p.repo} target="_blank" rel="noopener noreferrer">查看公开仓库 <span aria-hidden="true">↗</span></a>}
+              {p.evidence?.filter((link) => link !== p.repo).map((link, j) => <a class="ri-secondary" href={link} target="_blank" rel="noopener noreferrer">技术资料{p.evidence.filter((link) => link !== p.repo).length > 1 ? ' ' + (j + 1) : ''} <span aria-hidden="true">↗</span></a>)}
+            </div>
+          </div>
+        </article>
+      ))}
+      <article data-ri-panel="future" data-ri-title="预留展区" class="ri-panel ri-future-panel" hidden>
+        <div class="ri-empty" aria-hidden="true">
+          <div class="ri-empty-box">＋</div>
+          <span>AVAILABLE / {pad(exhibits.length)}</span>
+        </div>
+        <div class="ri-information">
+          <span class="ri-kind">待更新 · RESERVED</span>
+          <p class="ri-summary">这个位置暂时留空，等新的项目或经历准备好再陈列。</p>
+          <small>这里不会提前填入未经确认的项目、履历或私密资料。</small>
+        </div>
+      </article>
+    </div>
+    <footer class="ri-controls" aria-label="浏览其他展品">
+      <button type="button" data-ri-step="-1"><span aria-hidden="true">←</span> 上一件</button>
+      <span class="ri-count" aria-live="polite" data-ri-count>01 / {pad(exhibits.length)}</span>
+      <button type="button" data-ri-step="1">下一件 <span aria-hidden="true">→</span></button>
+    </footer>
+  </div>
+</dialog>
+
+<script>
+  function initRoomInventory() {
+    const dialog = document.querySelector<HTMLDialogElement>('#room-inventory');
+    if (!dialog || typeof dialog.showModal !== 'function' || dialog.dataset.ready) return;
+    dialog.dataset.ready = 'true';
+    const panels = Array.from(dialog.querySelectorAll<HTMLElement>('[data-ri-panel]'));
+    const heading = dialog.querySelector<HTMLElement>('#ri-title')!;
+    const counter = dialog.querySelector<HTMLElement>('[data-ri-count]')!;
+    const closeButton = dialog.querySelector<HTMLButtonElement>('[data-ri-close]')!;
+    const content = dialog.querySelector<HTMLElement>('[data-ri-content]')!;
+    let index = 0;
+    let trigger: HTMLElement | null = null;
+    let backdropDown = false;
+
+    function select(next: number) {
+      index = (next + panels.length) % panels.length;
+      panels.forEach((panel, i) => { panel.hidden = i !== index; });
+      heading.textContent = panels[index].dataset.riTitle ?? '';
+      counter.textContent = [index + 1, panels.length].map(n => String(n).padStart(2, '0')).join(' / ');
+      content.scrollTop = 0;
+    }
+    function show(id: string, source?: HTMLElement) {
+      const next = panels.findIndex(panel => panel.dataset.riPanel === id);
+      if (next < 0) return false;
+      select(next);
+      if (dialog.open) return true;
+      const previous = document.activeElement;
+      trigger = source instanceof HTMLElement ? source : previous instanceof HTMLElement ? previous : null;
+      try {
+        dialog.showModal();
+      } catch {
+        trigger = null;
+        return false;
+      }
+      document.documentElement.classList.add('ri-modal-open');
+      closeButton.focus({ preventScroll: true });
+      return true;
+    }
+    window.addEventListener('room:select', (event) => {
+      const custom = event as CustomEvent<{ id?: string; source?: HTMLElement }>;
+      if (!custom.detail || typeof custom.detail.id !== 'string') return;
+      const source = custom.detail.source ?? (event.target instanceof HTMLElement ? event.target.closest<HTMLElement>('a,button') ?? undefined : undefined);
+      if (show(custom.detail.id, source)) event.preventDefault();
+    });
+    // Explicitly cycle focus at the edges; some browsers briefly send Tab
+    // to chrome instead of wrapping a native dialog's focus within the page.
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab' || !dialog.open) return;
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])'))
+        .filter(el => el.getClientRects().length && !el.closest('[hidden]'));
+      if (!focusable.length) { event.preventDefault(); closeButton.focus(); return; }
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
+    });
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.querySelectorAll<HTMLButtonElement>('[data-ri-step]').forEach((button) => {
+      button.addEventListener('click', () => select(index + Number(button.dataset.riStep)));
+    });
+    // Native dialog handles Escape, modal focus trapping, and background inertness.
+    // Only a press AND release outside the dialog itself closes it; a drag from
+    // content to outside must not dismiss a reading session inadvertently.
+    const outside = (event: PointerEvent) => {
+      const rect = dialog.getBoundingClientRect();
+      return event.target === dialog &&
+        (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom);
+    };
+    dialog.addEventListener('pointerdown', (event) => { backdropDown = outside(event); });
+    dialog.addEventListener('pointerup', (event) => {
+      if (backdropDown && outside(event)) dialog.close();
+      backdropDown = false;
+    });
+    dialog.addEventListener('pointercancel', () => { backdropDown = false; });
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('ri-modal-open');
+      backdropDown = false;
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+      trigger = null;
+    });
+  }
+  initRoomInventory();
+</script>
+
+<style>
+  .ri-reserve{display:flex;align-items:center;gap:12px;min-width:0;margin:14px 0 0;padding:12px 16px;border:1px dashed rgba(157,177,213,.3);border-radius:16px;background:#10172799;scroll-margin-top:20px;color:#aebcd2}
+  .ri-reserve-mark{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid #8cadd444;border-radius:9px;color:#89d5e1;font-size:22px}
+  .ri-reserve b{display:block;font-size:13px;color:#e4edf7}
+  .ri-reserve div>span{display:block;font-size:12px;margin-top:3px;line-height:1.55}
+  .ri-reserve-code{margin-left:auto;color:#8b9cb5;font:600 10px/1.3 ui-monospace,monospace;letter-spacing:.10em;white-space:nowrap}
+  :global(html.ri-modal-open){overflow:hidden}
+  .ri-dialog{padding:0;border:1px solid #a1bfd354;border-radius:24px;width:min(890px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);background:linear-gradient(145deg,#172336,#101826 58%,#14182a);color:#eaf1fb;box-shadow:0 25px 100px #000b,0 0 60px #75b4ff18;overflow:hidden}
+  .ri-dialog::backdrop{background:#050813cc;backdrop-filter:blur(9px)}
+  .ri-dialog[open]{animation:ri-in .25s cubic-bezier(.22,1,.36,1)}
+  @keyframes ri-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  .ri-inner{max-height:calc(100dvh - 34px);display:flex;flex-direction:column;min-width:0}
+  .ri-header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #afc8dc24}
+  .ri-meta{min-width:0}
+  .ri-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#98e6ee;letter-spacing:.12em;font:700 11px/1.4 ui-monospace,monospace}
+  .ri-eyebrow>span{width:7px;height:7px;border-radius:50%;background:#9ce8eb;box-shadow:0 0 14px #81e6f3}
+  #ri-caption{margin:5px 0 0;color:#a5b4ca;font-size:12px;line-height:1.4}
+  .ri-dialog button{appearance:none;font:inherit;color:#dcebf7;cursor:pointer;border:1px solid #aac5dc42;background:#b4d4f40a;border-radius:10px;min-height:44px;transition:background .2s,border-color .2s}
+  .ri-dialog button:hover{background:#abd5f220;border-color:#a7e5f7}
+  .ri-close{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:8px 13px;font-size:13px!important}
+  .ri-content{padding:26px 24px;overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1}
+  #ri-title{font-size:clamp(22px,3.4vw,34px);margin:0 0 22px;line-height:1.2;letter-spacing:-.025em;overflow-wrap:anywhere}
+  .ri-panel[hidden]{display:none!important}
+  .ri-panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;align-items:start}
+  .ri-visual{position:relative;min-width:0}
+  .ri-visual figure{margin:0;border:1px solid #9eb6d13b;border-radius:16px;overflow:hidden;background:#090d18}
+  .ri-visual img{display:block;width:100%;aspect-ratio:800/460;object-fit:contain}
+  .ri-visual figcaption{display:flex;gap:8px;align-items:center;padding:12px;color:#b3c2d7;font-size:11px;border-top:1px solid #9eb6d122;line-height:1.5}
+  .ri-dot{width:6px;height:6px;flex:0 0 6px;background:#83dbe0;border-radius:50%}
+  .ri-visual-index{margin-top:10px;color:#879bb9;font:600 10px ui-monospace,monospace;letter-spacing:.15em}
+  .ri-no-media{display:grid;place-items:center;aspect-ratio:800/460;border:1px solid #9eb6d13b;border-radius:16px;background:#111a29;font:600 40px ui-monospace,monospace;color:#97bbd0}
+  .ri-information{min-width:0}
+  .ri-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .ri-status,.ri-kind{display:inline-block;border:1px solid #91cddb46;border-radius:99px;padding:5px 9px;color:#a5e7ed;background:#6dd6e10e;font-size:11px;line-height:1.4}
+  .ri-status{color:#b9eccd;background:#75dba10e;border-color:#91dca642}
+  .ri-summary{font-size:15px;color:#e0eaf4;line-height:1.85;margin:16px 0 22px;overflow-wrap:anywhere}
+  .ri-information h3{margin:0 0 11px;font-size:13px;color:#d2deed;display:flex;align-items:center;gap:10px}
+  .ri-information h3 span{font:600 10px ui-monospace,monospace;color:#91aac5;letter-spacing:.08em}
+  .ri-stack{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+  .ri-stack li{font-size:12px;color:#cbd9ea;border:1px solid #a6bde033;background:#88a4dc13;padding:5px 9px;border-radius:7px;max-width:100%;overflow-wrap:anywhere}
+  .ri-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .ri-actions a{display:inline-flex;align-items:center;gap:8px;justify-content:space-between;min-height:44px;padding:11px 14px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:650}
+  .ri-primary{background:linear-gradient(125deg,#9de5ec,#b6c4f8);color:#15213a}
+  .ri-secondary{border:1px solid #97b5c54d;color:#b7deeb;background:#b4d4f40a}
+  .ri-actions a:hover{text-decoration:underline}
+  .ri-empty{display:grid;place-items:center;align-content:center;gap:20px;aspect-ratio:800/460;border:1px dashed #94bbd654;border-radius:16px;background:radial-gradient(ellipse,#243b4b70,transparent 65%),#101925;color:#91a8c6;font:600 11px ui-monospace,monospace;letter-spacing:.12em}
+  .ri-empty-box{width:80px;aspect-ratio:1;display:grid;place-items:center;color:#a3e6ea;border:1px solid #9bdce361;border-radius:18px;font-size:42px;font-weight:300;box-shadow:0 0 50px #9ccfe329}
+  .ri-information small{color:#a8b7ce;font-size:12px;line-height:1.6;display:block}
+  .ri-controls{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;border:0;border-top:1px solid #afc8dc24;padding:14px 24px;flex-shrink:0}
+  .ri-controls button{min-width:0;padding:8px 12px;font-size:13px}
+  .ri-controls button:last-child{justify-self:end}.ri-controls button:first-child{justify-self:start}
+  .ri-controls button span{color:#9de7ee;margin-inline:6px;font-size:16px}
+  .ri-count{color:#a9c4d8;font:700 12px ui-monospace,monospace;letter-spacing:.12em;white-space:nowrap}
+  .ri-dialog :focus-visible{outline:2px solid #9ee5ef;outline-offset:3px}
+  @media(max-width:620px){
+    .ri-reserve{padding:10px 12px}.ri-reserve-code{display:none}
+    .ri-dialog{width:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:17px}
+    .ri-inner{max-height:calc(100dvh - 22px)}
+    .ri-header{padding:14px;gap:8px}.ri-eyebrow{letter-spacing:.06em;font-size:10px}.ri-close{padding:8px}
+    .ri-content{padding:16px 14px}.ri-panel{grid-template-columns:1fr;gap:18px}
+    #ri-title{margin-bottom:16px}.ri-summary{margin:12px 0 16px}.ri-actions{margin-top:18px}
+    .ri-controls{padding:10px 14px;gap:5px}.ri-controls button{padding:8px}
+    .ri-controls button span{margin-inline:2px}.ri-count{font-size:11px;letter-spacing:.02em}
+  }
+  @media(prefers-reduced-motion:reduce){.ri-dialog[open]{animation:none}.ri-dialog button{transition:none}}
+  :global(html.motion-off) .ri-dialog[open]{animation:none}
+</style>
+

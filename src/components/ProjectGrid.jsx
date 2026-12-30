@@ -14,7 +14,7 @@ export default function ProjectGrid({ projects }) {
       <p className="results" role="status" aria-live="polite">展示 {shown.length} 个项目</p>
       <div className="grid">
         {shown.map((p, i) => (
-          <article className="card" key={p.id} style={{ '--delay': `${i * 70}ms` }}>
+          <article className="card" id={`project-${p.id}`} key={p.id} style={{ '--delay': `${i * 70}ms` }}>
             <div className="card-top"><span className="cat">{p.category}</span><span className="status">{p.status}</span></div>
             <figure className={'thumb ' + (p.media ? 'has-media' : '')}>
               {p.media ? <><img className="thumb-img" src={p.media} alt={p.mediaAlt || p.title} loading="lazy" decoding="async" /><figcaption>{p.mediaKind === 'screenshot' ? '应用截图' : '原创技术示意图'}</figcaption></> : <div aria-hidden="true"><span className="pixel p1" /><span className="pixel p2" /><span className="pixel p3" /><span className="thumb-title">{p.title.split('·')[0].trim()}</span></div>}

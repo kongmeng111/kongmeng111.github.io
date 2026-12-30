@@ -82,3 +82,28 @@ html.motion-off .reveal{opacity:1;transform:none}html.motion-off .orb{display:no
 .demo-gallery{margin-top:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#25213b88,#13192588);overflow:hidden}
 .demo-gallery summary{cursor:pointer;padding:22px;display:flex;gap:20px;align-items:center;justify-content:space-between;list-style:none}.demo-gallery summary::-webkit-details-marker{display:none}.demo-gallery summary b{display:block;font-size:18px}.demo-gallery summary small{display:block;color:var(--muted);font-size:13px;margin-top:6px}.gallery-arrow{color:#ad9aff;font-size:24px;transition:transform .3s}.demo-gallery[open] .gallery-arrow{transform:rotate(45deg)}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 22px 22px;gap:14px}.gallery-grid a{display:block;background:#0d101d;border:1px solid var(--line);border-radius:13px;overflow:hidden;text-decoration:none;color:#d7ccff;font-size:13px}.gallery-grid img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}.gallery-grid a span{display:block;padding:10px 12px}.gallery-grid a:hover{border-color:var(--violet)}@media(max-width:690px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 12px 12px}.demo-gallery summary{padding:16px}}
+
+/* v0.4 studio: the room is the entrance, while project cards remain direct links. */
+.studio-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:34px 0 27px}
+.studio-overline{font:650 11px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.18em;color:#b0afc2;display:flex;align-items:center;gap:10px}
+.live-dot{width:7px;height:7px;background:#91e1cc;border-radius:50%;box-shadow:0 0 14px #66e3c9}
+.studio-intro h1{font-size:clamp(36px,6vw,76px);letter-spacing:-.055em;line-height:1.13;margin:11px 0 8px}
+.studio-number{font:500 clamp(12px,1.6vw,18px) ui-monospace,monospace;color:#827f9d;letter-spacing:0;vertical-align:super}
+.studio-lede{font-size:clamp(13px,1.45vw,16px);color:#b8b3c7;line-height:1.75;margin:0;max-width:630px}
+.studio-intro-links{flex-shrink:0;display:flex;flex-direction:column;gap:7px;text-align:right;align-items:flex-end;padding-bottom:3px}.studio-intro-links>span{font:500 10px/1.4 ui-monospace,monospace;color:#a2a0b6}
+.studio-text-link{font-size:13px;color:#c4c1e5;text-decoration:none;display:inline-flex;gap:10px;border-bottom:1px solid #8881aa;padding:0 0 4px}.studio-text-link:hover{color:white;border-color:#a7f8e2}
+.studio-shell{scroll-margin-top:20px;min-width:0}
+.studio-caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:17px 3px 28px;font:500 11px/1.6 ui-monospace,monospace;color:#a4a2b7}.studio-caption b{color:#dfd9fc}
+.card[id]{scroll-margin-top:24px}
+@media(max-width:690px){.studio-intro{padding:15px 0 18px;display:block}.studio-intro h1{font-size:clamp(35px,9.5vw,58px);margin:10px 0 7px}.studio-intro-links{align-items:flex-start;text-align:left;margin-top:15px;flex-direction:row;justify-content:space-between;align-items:center;gap:8px}.studio-text-link{font-size:12px}.studio-caption{gap:5px;flex-direction:column;align-items:flex-start;font-size:10px;padding:13px 2px 20px}}
+/* Keep the 3D studio in the first viewport, not below a duplicate hero. */
+.studio-intro{padding:15px 0 15px}
+.studio-intro h1{font-size:clamp(36px,5.4vw,66px)}
+.studio-shell>.spatial-room{padding:0}
+.studio-shell .room-heading{margin:0 0 10px;align-items:center;gap:12px}
+.studio-shell .room-heading h2{display:none}
+.studio-shell .room-heading .room-kicker{margin:0;font-size:10px;letter-spacing:.10em}
+.studio-shell .room-heading>p{max-width:none;text-align:right;font-size:12px}
+.studio-shell .room-stage{height:clamp(470px,48vw,625px)}
+@media(max-width:690px){.studio-intro{padding:8px 0 18px}.studio-intro h1{font-size:clamp(35px,9.5vw,58px)}.studio-shell .room-heading>p{text-align:left;font-size:12px;margin:5px 0 0}.studio-shell .room-stage{height:420px}.studio-shell .room-heading{display:block}}
+@media(max-width:600px){.studio-shell .room-coordinate{top:34px;bottom:auto;right:12px}}

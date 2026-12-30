@@ -1,6 +1,8 @@
 ---
 import projects from '../data/projects.json';
 import ProjectGrid from '../components/ProjectGrid.jsx';
+import SpatialHero from '../components/SpatialHero.astro';
+import RoomInventory from '../components/RoomInventory.astro';
 import '../styles/global.css';
 const published = projects.filter((p) => p.published);
 const tutorGallery = [
@@ -13,8 +15,8 @@ const tutorGallery = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" />
-    <title>空梦 · 用 AI 协作，把想法做成作品</title>
-    <meta name="description" content="个人作品集：AI 工具、知识工程、机器人仿真与开源验证的公开项目。" />
+    <title>空梦 · 3D 个人工作室</title>
+    <meta name="description" content="探索空梦的交互式 3D 个人工作室，浏览 AI 工具、知识工程、机器人仿真与开源验证的公开作品。" />
   </head>
   <body>
     <div class="progress" aria-hidden="true"></div>
@@ -25,28 +27,25 @@ const tutorGallery = [
       <a class="skip" href="#projects">跳到作品集</a>
       <nav aria-label="主导航">
         <a class="logo" href="#top" aria-label="空梦，回到首页"><span class="logo-mark" aria-hidden="true">✦</span> 空梦 <b> / KONGMENG</b></a>
-        <div class="links"><a href="#projects">项目</a><a href="#experience">工程轨迹</a><a href="#workflow">协作方式</a><a href="https://github.com/kongmeng111" target="_blank" rel="noreferrer">GitHub ↗</a><button class="motion-toggle" type="button" hidden aria-pressed="false">停用动效</button></div>
+        <div class="links"><a href="#studio">工作室</a><a href="#projects">项目</a><a href="#experience">工程轨迹</a><a href="https://github.com/kongmeng111" target="_blank" rel="noreferrer">GitHub ↗</a><button class="motion-toggle" type="button" hidden aria-pressed="false">停用动效</button></div>
       </nav>
-      <header class="hero">
-        <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span> 多 AI 协作 · 持续构建中</span>
-        <h1>用 AI 协作，<br /><span class="grad">把想法做成作品。</span></h1>
-        <p class="lede">这里收录已经公开、可以核验的项目：从图像抠图与可视化讲题，到可追溯的知识库、ROS 2 机器人仿真，再到开源数值验证。从好奇出发，让灵感变成可复现、可验证的工程作品。</p>
-        <div class="cta"><a class="btn primary" href="#projects">看精选项目</a><a class="btn ghost" href="https://github.com/kongmeng111" target="_blank" rel="noreferrer">GitHub 主页 ↗</a></div>
+      <header class="studio-intro">
+        <div>
+          <span class="studio-overline"><span class="live-dot"></span> KONGMENG / DIGITAL STUDIO</span>
+          <h1>空梦的<span class="grad">工作室</span><span class="studio-number"> / 01</span></h1>
+          <p class="studio-lede">一个把想法做成作品的地方。走进我的数字空间，打开每一个展品，探索它背后的工程与实践。</p>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div><div class="orbit-ring ring-c"></div>
-          <div class="orbit-core"><span>K</span></div><div class="orbit-satellite satellite-a"></div><div class="orbit-satellite satellite-b"></div>
-          <div class="art-label art-top">KONGMENG / DIGITAL LAB</div><div class="art-label art-bottom">BUILD · VERIFY · ITERATE</div>
-          <span class="art-index">01—05</span>
-        </div>
-        <div class="stats">
-          <div class="stat"><strong>{published.length}</strong><span>已公开项目（本页收录）</span></div>
-          <div class="stat"><strong>4</strong><span>方向：AI 工具 / 知识工程 / 机器人 / 验证</span></div>
-          <div class="stat"><strong>Open</strong><span>代码与技术资料可追溯</span></div>
-        </div>
+        <div class="studio-intro-links"><a href="#projects" class="studio-text-link">直接查看作品列表 <span aria-hidden="true">↘</span></a><span>{String(published.length).padStart(2,'0')} 个公开作品 · 持续扩建</span></div>
       </header>
-      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>AI 工具 ✦ 知识工程 ✦ 机器人仿真 ✦ 开源验证 ✦ 多 AI 协作 ✦ 可核验的作品 ✦&nbsp;</span><span>AI 工具 ✦ 知识工程 ✦ 机器人仿真 ✦ 开源验证 ✦ 多 AI 协作 ✦ 可核验的作品 ✦&nbsp;</span></div></div>
+      <div id="studio" class="studio-shell">
+        <SpatialHero projects={published} />
+      </div>
+      <RoomInventory projects={published} />
+      <div class="studio-caption">
+        <span><b>01—{String(published.length).padStart(2,'0')}</b> 作品展陈</span>
+        <span>AI 工具 · 知识工程 · 机器人仿真 · 数值验证</span>
+      </div>
+      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>AI 工具 ✦ 知识工程 ✦ 机器人仿真 ✦ 开源验证 ✦ 可核验的作品 ✦&nbsp;</span><span>AI 工具 ✦ 知识工程 ✦ 机器人仿真 ✦ 开源验证 ✦ 可核验的作品 ✦&nbsp;</span></div></div>
       <section id="projects" class="reveal">
         <span class="section-kicker">01 / SELECTED WORK</span>
         <h2>精选项目</h2>
@@ -69,18 +68,8 @@ const tutorGallery = [
           <article class="timeline-item"><span class="timeline-index">03</span><div><h3>机器人仿真与工程验证</h3><p>在 ROS 2 仿真课程中实践视觉与导航，并探索神经网络模型导出的数值一致性测试。</p><a href="https://github.com/kongmeng111/ros2-ws">ROS 2 仿真 ↗</a> <a href="https://github.com/kongmeng111/open-source-validation-lab">验证实验室 ↗</a></div></article>
         </div>
       </section>
-      <section id="workflow" class="reveal">
-        <span class="section-kicker">03 / COLLABORATION</span>
-        <h2>协作方式</h2>
-        <p class="sub">这个站点本身就是一次多 AI 协作的产物：先核实、再设计、后构建，以公开可核验的资料为边界。</p>
-        <div class="workflow">
-          <div class="step"><span class="no">01 · 核实</span><h3>先证据，后文案</h3><p>项目清单只收公开仓库，技术栈与状态逐项对齐仓库内容，未核实的不上页。</p></div>
-          <div class="step"><span class="no">02 · 设计</span><h3>深色玻璃拟态</h3><p>深空底色配紫青微光与像素点缀，高对比作品集排版，移动端与减少动效都可用。</p></div>
-          <div class="step"><span class="no">03 · 构建</span><h3>静态、快速、可维护</h3><p>Astro 静态输出，新增项目只需更新一份结构化数据文件，页面自动生成卡片。</p></div>
-        </div>
-      </section>
       <footer>
-        <span>© 空梦 · KONGMENG · 多 AI 协作构建</span>
+        <span>© 空梦 · KONGMENG</span>
         <a href="https://github.com/kongmeng111" target="_blank" rel="noreferrer">github.com/kongmeng111 ↗</a>
       </footer>
     </div>
