@@ -21,3 +21,10 @@ for (const p of projects) {
   }
 }
 console.log('Studio: all '+projects.length+' exhibits have public detail panels and static anchors.');
+if (!html.includes('data-room-hud') || !html.includes('data-room-canvas') || !html.includes('data-hud-minimap') || !html.includes('data-hud-player')) {
+  throw new Error('First-person room or map HUD missing.');
+}
+if (html.includes('id="workflow"') || html.includes('href="#workflow"')) {
+  throw new Error('Website-building introduction must not return.');
+}
+console.log('First-person workspace and map HUD present; project listing remains available.');

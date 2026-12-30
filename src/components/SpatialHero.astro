@@ -15,10 +15,10 @@ const entries = roomOrder.filter(e => projects.some(p => p.id === e.id));
       <p class="room-kicker"><span></span> 互动空间 / INTERACTIVE STUDIO</p>
       <h2>走进我的数字工作室<span>.</span></h2>
     </div>
-    <p>拖动视角，点击发光标记探索五个真实公开项目。留白展架会随新作品一起成长。</p>
+    <p>第一人称漫游 / 俯视地图 · 走近展品即可交互。</p>
   </div>
   <div class="room-stage" data-room-stage>
-    <canvas data-room-canvas aria-label="可旋转观察的三维工作室。使用方向键旋转，正负号缩放，Home 键复位。" tabindex="0" hidden></canvas>
+    <canvas data-room-canvas aria-label="第一人称三维工作室。聚焦后 WASD 移动，拖动或锁定鼠标观察，E 查看展品，M 切换地图，Home 复位。" tabindex="0" hidden></canvas>
     <div class="room-fallback" data-room-fallback>
       <svg viewBox="0 0 820 450" role="img" aria-label="数字工作室的概念插画：显示器、书架、相机、机器人模型和空展架。">
         <defs>
@@ -69,13 +69,14 @@ const entries = roomOrder.filter(e => projects.some(p => p.id === e.id));
       <button type="button" data-camera="reset" aria-label="复位相机" title="复位相机">⌂</button>
     </div>
     <div class="room-coordinate" data-room-coordinate aria-hidden="true" hidden>CAM / 035°</div>
+    <slot />
   </div>
   <div class="room-quicklinks" aria-label="工作室作品导航">
     {entries.map(e => <a href={'#project-'+e.id} data-room-quick data-project={e.id}><span>{e.no}</span>{e.label}<i aria-hidden="true">↗</i></a>)}
     <a href="#room-future" data-room-quick data-project="future"><span>＋</span>预留展位<i aria-hidden="true">↗</i></a>
   </div>
   <p class="room-caption">虚拟工作室概念场景，并非实际房间或硬件实拍。展示内容来自本页已公开项目。</p>
-  <noscript><p class="room-caption">启用 JavaScript 即可自由观察三维场景。下方作品集无需 JavaScript。</p></noscript>
+  <noscript><p class="room-caption">启用 JavaScript 即可第一人称探索房间与俯视地图。下方作品集无需 JavaScript。</p></noscript>
 </section>
 
 <script>

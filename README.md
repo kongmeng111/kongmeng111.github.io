@@ -34,3 +34,7 @@ npm run preview
 - 房间展品布局：`src/components/SpatialHero.astro` 及其场景源文件。
 - 展品详情：`src/components/RoomInventory.astro`，与房间按项目 ID 对应。
 - 无 WebGL、无 JavaScript 或使用减少动效的访问者仍可查看项目资料。
+
+## v0.5 · 第一人称漫游
+
+默认进入室内第一人称视角，而不是只能在外部旋转。聚焦场景后用 WASD 移动，鼠标拖动或主动锁定鼠标转视角；E 查看附近展品；M 在第一人称和原版俯视地图之间切换；Home 回到入口。触屏使用屏幕按键和拖动视角。键盘/触屏均可以通过常规作品列表绕过 3D 场景。

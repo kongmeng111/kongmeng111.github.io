@@ -3,6 +3,7 @@ import projects from '../data/projects.json';
 import ProjectGrid from '../components/ProjectGrid.jsx';
 import SpatialHero from '../components/SpatialHero.astro';
 import RoomInventory from '../components/RoomInventory.astro';
+import RoomHUD from '../components/RoomHUD.astro';
 import '../styles/global.css';
 const published = projects.filter((p) => p.published);
 const tutorGallery = [
@@ -15,8 +16,8 @@ const tutorGallery = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" />
-    <title>空梦 · 3D 个人工作室</title>
-    <meta name="description" content="探索空梦的交互式 3D 个人工作室，浏览 AI 工具、知识工程、机器人仿真与开源验证的公开作品。" />
+    <title>空梦 · 第一人称数字工作室</title>
+    <meta name="description" content="以第一人称探索空梦的数字工作室，体验互动地图并浏览真实公开作品。" />
   </head>
   <body>
     <div class="progress" aria-hidden="true"></div>
@@ -33,12 +34,12 @@ const tutorGallery = [
         <div>
           <span class="studio-overline"><span class="live-dot"></span> KONGMENG / DIGITAL STUDIO</span>
           <h1>空梦的<span class="grad">工作室</span><span class="studio-number"> / 01</span></h1>
-          <p class="studio-lede">一个把想法做成作品的地方。走进我的数字空间，打开每一个展品，探索它背后的工程与实践。</p>
+          <p class="studio-lede">进入我的数字空间，像游戏一样探索房间里的每一件作品。</p>
         </div>
         <div class="studio-intro-links"><a href="#projects" class="studio-text-link">直接查看作品列表 <span aria-hidden="true">↘</span></a><span>{String(published.length).padStart(2,'0')} 个公开作品 · 持续扩建</span></div>
       </header>
       <div id="studio" class="studio-shell">
-        <SpatialHero projects={published} />
+        <SpatialHero projects={published}><RoomHUD projects={published} /></SpatialHero>
       </div>
       <RoomInventory projects={published} />
       <div class="studio-caption">

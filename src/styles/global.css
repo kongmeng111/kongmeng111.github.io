@@ -107,3 +107,31 @@ html.motion-off .reveal{opacity:1;transform:none}html.motion-off .orb{display:no
 .studio-shell .room-stage{height:clamp(470px,48vw,625px)}
 @media(max-width:690px){.studio-intro{padding:8px 0 18px}.studio-intro h1{font-size:clamp(35px,9.5vw,58px)}.studio-shell .room-heading>p{text-align:left;font-size:12px;margin:5px 0 0}.studio-shell .room-stage{height:420px}.studio-shell .room-heading{display:block}}
 @media(max-width:600px){.studio-shell .room-coordinate{top:34px;bottom:auto;right:12px}}
+
+/* v0.5: game-like first-person viewport; the original diorama is the map. */
+.studio-intro{padding-top:6px;padding-bottom:12px}
+.studio-intro h1{font-size:clamp(34px,4.6vw,58px);margin:7px 0 5px}
+.studio-shell .room-stage{height:clamp(470px,72svh,760px);border-radius:18px}
+.studio-shell [data-room-mode="fps"] .room-controls,
+.studio-shell [data-room-mode="fps"] .room-coordinate{display:none!important}
+.studio-shell [data-room-mode="fps"] [data-room-canvas]{cursor:crosshair;touch-action:none}
+.studio-shell [data-room-mode="fps"] [data-room-canvas]:active{cursor:grabbing}
+.studio-shell .room-stage:fullscreen{width:100vw!important;height:100dvh!important;border:none;border-radius:0}
+.studio-shell .room-stage:fullscreen::after{border-radius:0}
+@media(max-width:690px){
+  .studio-intro{padding:4px 0 12px}.studio-intro h1{font-size:clamp(34px,9vw,50px)}
+  .studio-shell .room-stage{height:clamp(470px,72svh,640px);border-radius:15px}
+}
+/* Compact mobile entry so the game controls fit on the initial screen. */
+@media(max-width:690px){
+  nav{gap:8px;padding:10px 0}
+  .studio-intro{padding:5px 0 9px}
+  .studio-intro .studio-overline{display:none}
+  .studio-intro h1{font-size:clamp(30px,8.7vw,46px);margin:6px 0 5px}
+  .studio-lede{font-size:12px;line-height:1.52}
+  .studio-intro-links{margin-top:7px}
+  .studio-shell .room-heading .room-kicker{display:none}
+  .studio-shell .room-heading>p{font-size:11px;margin:0}
+  .studio-shell .room-stage{height:clamp(440px,62svh,600px)}
+}
+.studio-shell [data-room-mode="map"] [data-room-canvas]{touch-action:pan-y}
