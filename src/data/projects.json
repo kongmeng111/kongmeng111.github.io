@@ -1,0 +1,108 @@
+[
+  {
+    "id": "qujing",
+    "title": "取景室 · Qujing Studio",
+    "category": "Creative Tools",
+    "status": "公开发布",
+    "summary": "将主体抠图、透明 PNG 与可复用相机机位配方连接成工作流。",
+    "stack": [
+      "Electron",
+      "Node.js",
+      "Transformers.js",
+      "SlimSAM"
+    ],
+    "repo": "https://github.com/kongmeng111/qujing-studio",
+    "evidence": [
+      "https://github.com/kongmeng111/qujing-studio/blob/main/README.md"
+    ],
+    "media": "/images/diagrams/qujing.svg",
+    "published": true,
+    "mediaKind": "illustration",
+    "mediaAlt": "取景室抠图与相机机位流程示意图"
+  },
+  {
+    "id": "visual-tutor",
+    "title": "AI 讲题 · SVG 可视化",
+    "category": "AI & Education",
+    "status": "公开原型",
+    "summary": "把长段讲解变成分步 SVG 图示，让推导更直观。",
+    "stack": [
+      "Python",
+      "SVG",
+      "Web"
+    ],
+    "repo": "https://github.com/kongmeng111/video-problem-solution",
+    "evidence": [
+      "https://github.com/kongmeng111/video-problem-solution"
+    ],
+    "media": "/images/tutor/kepler.webp",
+    "published": true,
+    "mediaKind": "screenshot",
+    "mediaAlt": "AI讲题应用的开普勒定律示例界面截图"
+  },
+  {
+    "id": "collection-wiki",
+    "title": "收藏知识库",
+    "category": "AI & Knowledge",
+    "status": "公开项目",
+    "summary": "把收藏链接变成可检索、可引用及可追溯的知识库。",
+    "stack": [
+      "Playwright",
+      "Whisper",
+      "OCR",
+      "MySQL"
+    ],
+    "repo": "https://github.com/kongmeng111/Dust-of-your-old-collection-.skill",
+    "evidence": [
+      "https://github.com/kongmeng111/Dust-of-your-old-collection-.skill"
+    ],
+    "media": "/images/diagrams/collection.svg",
+    "published": true,
+    "mediaKind": "illustration",
+    "mediaAlt": "收藏采集、文本提取、索引与检索流程示意图"
+  },
+  {
+    "id": "ros2",
+    "title": "ROS 2 移动机器人综合实践",
+    "category": "Simulation & Robotics",
+    "status": "仿真已验证",
+    "summary": "结合视觉、SLAM/Nav2 与多机器人编队的仿真课程项目。",
+    "stack": [
+      "ROS 2 Humble",
+      "Gazebo Classic",
+      "RViz",
+      "SLAM Toolbox",
+      "Nav2"
+    ],
+    "repo": "https://github.com/kongmeng111/ros2-ws",
+    "evidence": [
+      "https://github.com/kongmeng111/ros2-ws/blob/main/docs/technical-report.md"
+    ],
+    "media": "/images/diagrams/ros2.svg",
+    "published": true,
+    "mediaKind": "illustration",
+    "mediaAlt": "地面机器人仿真技术栈与概念地图，非实测轨迹"
+  },
+  {
+    "id": "validation-lab",
+    "title": "开源验证实验室",
+    "category": "Engineering & Testing",
+    "status": "公开验证示例",
+    "summary": "独立构造合成输入和参考张量，验证 PNNX/ONNX/ncnn 数值传递。",
+    "stack": [
+      "Python",
+      "NumPy",
+      "PNNX",
+      "ONNX",
+      "ncnn"
+    ],
+    "repo": "https://github.com/kongmeng111/open-source-validation-lab",
+    "evidence": [
+      "https://github.com/kongmeng111/open-source-validation-lab"
+    ],
+    "media": "/images/diagrams/validation.svg",
+    "published": true,
+    "mediaKind": "illustration",
+    "mediaAlt": "合成输入、导出与数值比较流程示意图，非实测性能"
+  }
+]

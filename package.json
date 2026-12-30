@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "@astrojs/react": "7.1.11",
+    "astro": "7.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "name": "kongmeng111-github-io",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/check-projects.mjs && astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "check": "node scripts/check-projects.mjs",
+    "test:dist": "node scripts/check-dist.mjs"
+  },
+  "type": "module",
+  "version": "0.3.1",
+  "overrides": {
+    "css-what": "8.1.0",
+    "domutils": "4.1.2",
+    "svgo": {
+      "css-select": "7.0.0"
+    }
+  }
+}

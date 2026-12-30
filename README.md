@@ -1,2 +1,27 @@
-# kongmeng111.github.io
-KONGMENG · 空梦的个人项目与工程实践作品集
+# 空梦 · KONGMENG — 个人作品集
+
+Muse 交付 Astro / React v0.3 源码，Gemini 提供真图接入与动效建议，Dot 核实公开项目、制作素材并完成集成。静态站不请求第三方 API，不需要任何账号密钥。数据仅含五个公开仓库，未核实经历不发布。
+
+## 本地开发
+
+Node.js 24 + npm；运行：
+
+```sh
+npm ci --ignore-scripts
+npm run check
+npm run dev
+npm run build
+npm run test:dist
+npm run preview
+```
+
+更新项目：编辑 `src/data/projects.json`，素材放入 `public/images/` 并检查授权。项目图分为真实应用截图和原创技术示意图；示意图不是实测结果。
+
+## GitHub Pages
+
+目标公开用户站点仓库：`kongmeng111/kongmeng111.github.io`。
+仓库的 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。
+合并 main 后 CI 和 Pages 工作流独立执行；发布工作流会重新校验数据和构建。
+站点预设域名：https://kongmeng111.github.io 。未确认成功的部署不应视为已上线。
+
+依赖：集成版升级 Astro 7.5.4 / React 集成 7.1.11，锁定已验证的依赖版本并修补构建期 SVG/CSS 处理依赖；避免把不受信任的图片/CSS用作构建输入。

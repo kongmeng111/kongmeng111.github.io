@@ -1,0 +1,143 @@
+---
+import projects from '../data/projects.json';
+import ProjectGrid from '../components/ProjectGrid.jsx';
+import '../styles/global.css';
+const published = projects.filter((p) => p.published);
+const tutorGallery = [
+  ['home', '讲题工具首页'], ['linear', '一次函数分步示例'],
+  ['kepler', '开普勒定律示意'], ['gallery', '图形示例集'], ['architecture', '讲解引擎架构'],
+];
+---
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>空梦 · 用 AI 协作，把想法做成作品</title>
+    <meta name="description" content="个人作品集：AI 工具、知识工程、机器人仿真与开源验证的公开项目。" />
+  </head>
+  <body>
+    <div class="progress" aria-hidden="true"></div>
+    <div class="orb orb-a" data-parallax="0.18" aria-hidden="true"></div>
+    <div class="orb orb-b" data-parallax="-0.12" aria-hidden="true"></div>
+    <div class="orb orb-c" data-parallax="0.08" aria-hidden="true"></div>
+    <div id="top" class="wrap">
+      <a class="skip" href="#projects">跳到作品集</a>
+      <nav aria-label="主导航">
+        <a class="logo" href="#top" aria-label="空梦，回到首页"><span class="logo-mark" aria-hidden="true">✦</span> 空梦 <b> / KONGMENG</b></a>
+        <div class="links"><a href="#projects">项目</a><a href="#experience">工程轨迹</a><a href="#workflow">协作方式</a><a href="https://github.com/kongmeng111" target="_blank" rel="noreferrer">GitHub ↗</a><button class="motion-toggle" type="button" hidden aria-pressed="false">停用动效</button></div>
+      </nav>
+      <header class="hero">
+        <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> 多 AI 协作 · 持续构建中</span>
+        <h1>用 AI 协作，<br /><span class="grad">把想法做成作品。</span></h1>
+        <p class="lede">这里收录已经公开、可以核验的项目：从图像抠图与可视化讲题，到可追溯的知识库、ROS 2 机器人仿真，再到开源数值验证。从好奇出发，让灵感变成可复现、可验证的工程作品。</p>
+        <div class="cta"><a class="btn primary" href="#projects">看精选项目</a><a class="btn ghost" href="https://github.com/kongmeng111" target="_blank" rel="noreferrer">GitHub 主页 ↗</a></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div><div class="orbit-ring ring-c"></div>
+          <div class="orbit-core"><span>K</span></div><div class="orbit-satellite satellite-a"></div><div class="orbit-satellite satellite-b"></div>
+          <div class="art-label art-top">KONGMENG / DIGITAL LAB</div><div class="art-label art-bottom">BUILD · VERIFY · ITERATE</div>
+          <span class="art-index">01—05</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>{published.length}</strong><span>已公开项目（本页收录）</span></div>
+          <div class="stat"><strong>4</strong><span>方向：AI 工具 / 知识工程 / 机器人 / 验证</span></div>
+          <div class="stat"><strong>Open</strong><span>代码与技术资料可追溯</span></div>
+        </div>
+      </header>
+      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>AI 工具 ✦ 知识工程 ✦ 机器人仿真 ✦ 开源验证 ✦ 多 AI 协作 ✦ 可核验的作品 ✦&nbsp;</span><span>AI 工具 ✦ 知识工程 ✦ 机器人仿真 ✦ 开源验证 ✦ 多 AI 协作 ✦ 可核验的作品 ✦&nbsp;</span></div></div>
+      <section id="projects" class="reveal">
+        <span class="section-kicker">01 / SELECTED WORK</span>
+        <h2>精选项目</h2>
+        <p class="sub">五个公开项目，横跨 AI 创作、知识工程、机器人仿真与软件验证。</p>
+        <ProjectGrid projects={published} client:load />
+        <details class="demo-gallery">
+          <summary><span><b>深入探索：AI 讲题</b><small>5 张真实应用截图 · 点击查看完整画面</small></span><span class="gallery-arrow" aria-hidden="true">＋</span></summary>
+          <div class="gallery-grid">
+            {tutorGallery.map(([image, label]) => <a href={`/images/tutor/${image}.webp`} target="_blank" rel="noopener noreferrer"><img src={`/images/tutor/${image}.webp`} alt={label} loading="lazy" decoding="async"/><span>{label} ↗</span></a>)}
+          </div>
+        </details>
+      </section>
+      <section id="experience" class="reveal">
+        <span class="section-kicker">02 / ENGINEERING JOURNEY</span>
+        <h2>工程轨迹</h2>
+        <p class="sub">从工具开发到可追溯的数据系统，再到仿真与数值验证，记录公开项目中真实可见的实践。</p>
+        <div class="timeline">
+          <article class="timeline-item"><span class="timeline-index">01</span><div><h3>创作与交互工具</h3><p>从图像主体抠图与机位编辑，到 SVG 分步讲题，把抽象想法转化为可操作的工具。</p><a href="https://github.com/kongmeng111/qujing-studio">取景室 ↗</a> <a href="https://github.com/kongmeng111/video-problem-solution">AI 讲题 ↗</a></div></article>
+          <article class="timeline-item"><span class="timeline-index">02</span><div><h3>知识工程与自动化</h3><p>将收藏采集、转写、OCR 与可追溯检索连接成知识库工作流。</p><a href="https://github.com/kongmeng111/Dust-of-your-old-collection-.skill">收藏知识库 ↗</a></div></article>
+          <article class="timeline-item"><span class="timeline-index">03</span><div><h3>机器人仿真与工程验证</h3><p>在 ROS 2 仿真课程中实践视觉与导航，并探索神经网络模型导出的数值一致性测试。</p><a href="https://github.com/kongmeng111/ros2-ws">ROS 2 仿真 ↗</a> <a href="https://github.com/kongmeng111/open-source-validation-lab">验证实验室 ↗</a></div></article>
+        </div>
+      </section>
+      <section id="workflow" class="reveal">
+        <span class="section-kicker">03 / COLLABORATION</span>
+        <h2>协作方式</h2>
+        <p class="sub">这个站点本身就是一次多 AI 协作的产物：先核实、再设计、后构建，以公开可核验的资料为边界。</p>
+        <div class="workflow">
+          <div class="step"><span class="no">01 · 核实</span><h3>先证据，后文案</h3><p>项目清单只收公开仓库，技术栈与状态逐项对齐仓库内容，未核实的不上页。</p></div>
+          <div class="step"><span class="no">02 · 设计</span><h3>深色玻璃拟态</h3><p>深空底色配紫青微光与像素点缀，高对比作品集排版，移动端与减少动效都可用。</p></div>
+          <div class="step"><span class="no">03 · 构建</span><h3>静态、快速、可维护</h3><p>Astro 静态输出，新增项目只需更新一份结构化数据文件，页面自动生成卡片。</p></div>
+        </div>
+      </section>
+      <footer>
+        <span>© 空梦 · KONGMENG · 多 AI 协作构建</span>
+        <a href="https://github.com/kongmeng111" target="_blank" rel="noreferrer">github.com/kongmeng111 ↗</a>
+      </footer>
+    </div>
+    <script is:inline>
+      (() => {
+        const media = matchMedia('(prefers-reduced-motion: reduce)');
+        const root = document.documentElement;
+        const toggle = document.querySelector('.motion-toggle');
+        let manual = false;
+        let io;
+        const orbs = [...document.querySelectorAll('[data-parallax]')];
+        const bar = document.querySelector('.progress');
+        let ticking = false;
+        const reduced = () => media.matches || manual;
+        const refresh = () => {
+          root.classList.toggle('motion-off', reduced());
+          if (toggle) {
+            toggle.hidden = false;
+            toggle.disabled = media.matches;
+            toggle.setAttribute('aria-pressed', String(reduced()));
+            toggle.textContent = reduced() ? '动效已停用' : '停用动效';
+          }
+          if (reduced()) {
+            orbs.forEach(o => { o.style.transform = ''; });
+            document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+            io?.disconnect();
+          } else if ('IntersectionObserver' in window && !io) {
+            io = new IntersectionObserver(entries => entries.forEach(e => {
+              if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            }), { threshold: 0, rootMargin: '0px 0px -24px 0px' });
+            root.classList.add('js');
+            document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+          }
+        };
+        const onScroll = () => {
+          if (ticking) return; ticking = true;
+          requestAnimationFrame(() => {
+            const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+            if (bar) bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, max > 0 ? y / max : 0)) + ')';
+            if (!reduced()) orbs.forEach(o => { o.style.transform = 'translateY(' + y * Number(o.dataset.parallax) + 'px)'; });
+            ticking = false;
+          });
+        };
+        toggle?.addEventListener('click', () => { manual = !manual; refresh(); onScroll(); });
+        media.addEventListener?.('change', () => { refresh(); onScroll(); });
+        refresh();
+        addEventListener('scroll', onScroll, { passive: true });
+        addEventListener('resize', onScroll, { passive: true });
+        onScroll();
+        document.addEventListener('pointermove', e => {
+          if (reduced() || e.pointerType === 'touch') return;
+          const card = e.target.closest?.('.card'); if (!card) return;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }, { passive: true });
+      })();
+    </script>
+  </body>
+</html>
